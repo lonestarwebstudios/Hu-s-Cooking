@@ -41,7 +41,7 @@ Menu files used:
 3. Spice ratings differ for some dishes between the lunch and all-day menus (for example General Tso's Chicken and Kung Pao Chicken). The preview copies each menu as printed.
 4. Catering prices and the $150 minimum.
 5. Permission to use the photos, logo and reviews. Better photos of the dining room and storefront would help.
-6. Which dishes appear in the three unlabelled photos (fried chili bites, dry pot, sliced beef). They are described generically.
+6. Which dishes appear in the dry pot and sizzling beef photos (described generically), and that the eggplant photo is Eggplants in Garlic Sauce and the duck photo is the Sweet-Skinned Duck (inferred from the food; the other captions match a printed or online-ordering label).
 7. Reservations. Google shows "Reserve a table"; the old site does not mention it, so the preview leaves it out.
 8. Whether to keep the Houstonia lines, with links to the articles.
 
@@ -50,7 +50,9 @@ Menu files used:
 - Subject: a neighborhood Sichuan and Taiwanese restaurant near the Texas Medical Center.
 - Colour: seal red `#d51f26`, chili oil `#8c1015`, wok black `#17100f`, white, mist `#f4f2f1`, and leaf green `#3f6b2c` for the numbing marker only.
 - Type: Bricolage Grotesque (headings), Figtree (text), Noto Serif SC subset (Chinese). All SIL Open Font License.
-- Signature element: a "How spicy do you like it?" picker built from the menu's own chili ratings.
+- Signature element: a "How spicy do you like it?" picker built from the menu's own chili ratings. Its four photos are square crops centred on each plate.
+- Page order: opening photo, six dish photos ("Start with these") that jump to the dish in the menu, spice picker, menu, lunch, catering, reviews, visit.
+- Menu: category list beside the dishes on desktop, sticky category bar on phones, "Next" button at the end of each category, photos on some dishes that open larger.
 - References: the old site, the Lonestar HotSpot Cajun demo (order, menu, reviews, hours, mobile action bar), and common advice from 2026 restaurant-site roundups to put ordering first.
 
 ## Files
@@ -72,7 +74,9 @@ python3 -m http.server 8000
 
 GitHub Pages serves the root of `main`, so pushing publishes. Do not edit `index.html` by hand.
 
-Hours are written in three places: the `template.html` table and `script.js` (open-now rule), and the lunch text. Prices in the spice picker are in `script.js` and `template.html`. Change them together with `data/menu.py`.
+Hours are written in three places: the `template.html` table and `script.js` (open-now rule), and the lunch text. Dish photos, the six cards and the spice picker dishes are set by name at the bottom of `data/menu.py` (`PHOTOS`, `START`, `SPICE`); their prices come from `MENU`.
+
+Dish photos come from the old site and the online ordering system. The ordering system's full-size picture numbers often do not match their labels, so check each photo by eye against the labelled thumbnail on the ordering page before using it.
 
 A new Chinese character needs the `hu-zh.woff2` subset regenerated (Google Fonts `text=` request); otherwise it falls back to a system font.
 

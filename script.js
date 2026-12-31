@@ -49,7 +49,18 @@
       cat.hidden = filtering ? !any : cat.id !== current;
       if (filtering) shown += any;
     });
-    tabs.forEach(t => t.setAttribute('aria-pressed', String(!filtering && t.dataset.cat === current)));
+    tabs.forEach(t => {
+      const on = !filtering && t.dataset.cat === current;
+      t.setAttribute('aria-pressed', String(on));
+      if (on && t.parentElement.scrollWidth > t.parentElement.clientWidth) {
+        t.parentElement.scrollLeft = t.offsetLeft - t.parentElement.offsetLeft - 16;
+      }
+    });
+    $('#cats').classList.toggle('filtering', filtering);
+    const i = tabs.findIndex(t => t.dataset.cat === current);
+    const next = tabs[i + 1];
+    $('#nextCat').hidden = filtering || !next;
+    if (next) $('#nextCat').textContent = 'Next: ' + next.textContent;
     count.textContent = !filtering ? '' : shown ? `${shown} ${shown === 1 ? 'dish' : 'dishes'} found`
       : 'No dishes match. Try another word or set Spice to Any.';
   };
@@ -60,20 +71,44 @@
   heat.addEventListener('change', render);
   render();
 
+  const toList = () => $('#cats').scrollIntoView();
+  $('#nextCat').addEventListener('click', () => {
+    tabs[tabs.findIndex(t => t.dataset.cat === current) + 1].click();
+    toList();
+  });
+
+  // Jump from a photo card or a suggestion straight to the dish in the menu.
+  $$('[data-dish]').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    const li = document.getElementById(a.dataset.dish);
+    current = li.closest('.cat').id; q.value = ''; heat.value = ''; render();
+    $$('.found').forEach(x => x.classList.remove('found'));
+    li.classList.add('found');
+    li.scrollIntoView({ block: 'center' });
+    setTimeout(() => li.classList.remove('found'), 2600);
+  }));
+
+  // Tap a menu photo to see it larger.
+  const box = $('#photo');
+  $$('.thumb').forEach(a => a.addEventListener('click', ev => {
+    ev.preventDefault();
+    $('#photoImg').src = a.href;
+    $('#photoImg').alt = a.dataset.name;
+    $('#photoName').textContent = a.dataset.name;
+    box.showModal();
+  }));
+  box.addEventListener('click', ev => { if (ev.target === box) box.close(); });
+
   // Spice picker.
-  const picks = [
-    [['Sweet-Skinned Duck, half', '$24'], ['Scallion Pancake', '$5'], ['Sweet and Sour Short Ribs', '$14.50']],
-    [['Mapo Tofu', '$15'], ['Dan Dan Noodles', '$9.50'], ['Three Cups Chicken', '$17']],
-    [['Sautéed Lamb with Cumin', '$19.50'], ['Red Chili Oil Wontons', '$11.50'], ['Spicy Fish Bites', '$19']],
-    [['Poached Fish in Szechuan Hot Chili Oil', '$19'], ['Chicken Wing Dry Pot', '$18.50'], ['Shabu-Shabu Lamb with Spearmint', '$21']]
-  ];
+  const captions = ['Corn and salted egg yolk', 'Eggplant in garlic sauce', 'Spicy fish bites', 'A dry pot'];
   const radios = $$('.levels button');
   let level = 1;
   const choose = n => {
     level = n;
     radios.forEach((b, i) => { b.setAttribute('aria-checked', String(i === n)); b.tabIndex = i === n ? 0 : -1; });
-    $('#picks').innerHTML = picks[n].map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
-    $$('#dialFig img').forEach(img => img.classList.toggle('on', +img.dataset.level === n));
+    $$('.picks').forEach(u => u.classList.toggle('on', +u.dataset.level === n));
+    $$('.frame img').forEach(img => img.classList.toggle('on', +img.dataset.level === n));
+    $('#dialCap').textContent = captions[n];
   };
   radios.forEach((b, i) => {
     b.addEventListener('click', () => choose(i));
@@ -90,4 +125,23 @@
     q.value = ''; heat.value = String(level); render();
     $('#menu').scrollIntoView();
   });
+
+  // Keep the sticky menu categories just below the header, and mark the section in view.
+  const header = $('.nav');
+  // On phones only the row of links stays on screen; the logo row scrolls away (Order is in the bottom bar).
+  const setNavHeight = () => {
+    const row = $('.nav nav');
+    const hide = matchMedia('(max-width:860px)').matches ? Math.max(0, row.offsetTop - 6) : 0;
+    header.style.top = -hide + 'px';
+    document.documentElement.style.setProperty('--navh', header.offsetHeight - hide + 'px');
+  };
+  setNavHeight();
+  addEventListener('resize', setNavHeight);
+  const links = $$('.nav nav a');
+  const watch = new IntersectionObserver(entries => entries.forEach(en => {
+    links.forEach(l => {
+      if (l.hash === '#' + en.target.id) l.setAttribute('aria-current', String(en.isIntersecting));
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['menu', 'lunch', 'catering', 'visit'].forEach(id => watch.observe(document.getElementById(id)));
 })();
