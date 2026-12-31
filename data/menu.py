@@ -215,3 +215,24 @@ CATERING = [
  ("Vegetarian", [("Stir-Fried String Beans","serves 6-7","67.50"),("Stir-Fried Bok Choy with Garlic","serves 6-7","67.50"),("Three Cups Tofu","serves 6-7","70.20"),("Home-Style Tofu","serves 6-7","72.90"),("Eggplants with Garlic Sauce","serves 6-7","67.50")]),
  ("Fried rice & noodles", [("House Combination Fried Rice","chicken, beef, shrimp; serves 6-7","72.50"),("House Combination Fried Noodles","chicken, beef, shrimp; serves 6-7","83.70"),("Vegetable Fried Rice","serves 6-7","67.50"),("Vegetable Fried Noodles","serves 6-7","67.50")]),
 ]
+
+# Dishes with a photo of their own. Key = English name above, value = image stem in assets/img.
+# Only add a photo when it is certain which dish it shows.
+PHOTOS = {
+ "Dan Dan Noodles":"dandan", "Red Chili Oil Wontons":"wontons", "Mapo Tofu":"mapo",
+ "Eggplants in Garlic Sauce (no meat)":"eggplant", "Corn and Salted Egg Yolk":"corn",
+ "Spicy Fish Bites (fried)":"fish-bites", "Sweet-Skinned Duck (half)":"duck",
+ "General Tso's Chicken":"tso", "Sautéed Chicken with Rattan Pepper":"rattan-chicken",
+}
+
+# The six photo cards under the opening picture.
+START = ["Spicy Fish Bites (fried)", "Mapo Tofu", "Dan Dan Noodles", "Red Chili Oil Wontons",
+         "Eggplants in Garlic Sauce (no meat)", "Sweet-Skinned Duck (half)"]
+
+# Spice picker: four levels, three dishes each. Prices and links come from MENU.
+SPICE = [
+ ["Corn and Salted Egg Yolk", "Sweet-Skinned Duck (half)", "Scallion Pancake"],
+ ["Eggplants in Garlic Sauce (no meat)", "Mapo Tofu", "Dan Dan Noodles"],
+ ["Spicy Fish Bites (fried)", "Sautéed Lamb with Cumin", "Red Chili Oil Wontons"],
+ ["Chicken Wing Pot", "Poached Fish Filets in Szechuan Hot Chili Oil", "Spicy Shabu-Shabu Lamb with Spearmint"],
+]
