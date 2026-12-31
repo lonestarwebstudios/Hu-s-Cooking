@@ -231,7 +231,7 @@ START = ["Spicy Fish Bites (fried)", "Mapo Tofu", "Dan Dan Noodles", "Red Chili 
 
 # Spice picker: four levels, three dishes each. Prices and links come from MENU.
 SPICE = [
- ["Corn and Salted Egg Yolk", "Sweet-Skinned Duck (half)", "Scallion Pancake"],
+ ["Shrimp with Broccoli", "Sweet-Skinned Duck (half)", "Scallion Pancake"],
  ["Eggplants in Garlic Sauce (no meat)", "Mapo Tofu", "Dan Dan Noodles"],
  ["Spicy Fish Bites (fried)", "Sautéed Lamb with Cumin", "Red Chili Oil Wontons"],
  ["Chicken Wing Pot", "Poached Fish Filets in Szechuan Hot Chili Oil", "Spicy Shabu-Shabu Lamb with Spearmint"],
