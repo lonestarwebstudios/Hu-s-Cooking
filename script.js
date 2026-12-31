@@ -100,7 +100,7 @@
   box.addEventListener('click', ev => { if (ev.target === box) box.close(); });
 
   // Spice picker.
-  const captions = ['Corn and salted egg yolk', 'Eggplant in garlic sauce', 'Spicy fish bites', 'A dry pot'];
+  const captions = ['Shrimp with broccoli', 'Eggplant in garlic sauce', 'Spicy fish bites', 'A dry pot'];
   const radios = $$('.levels button');
   let level = 1;
   const choose = n => {
