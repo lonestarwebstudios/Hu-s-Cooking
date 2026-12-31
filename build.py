@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds index.html from template.html and data/menu.py. No dependencies."""
-import html, pathlib, re, unicodedata
+import hashlib, html, pathlib, re, unicodedata
 from data.menu import MENU, LUNCH, CATERING, PHOTOS, START, SPICE
 
 ROOT = pathlib.Path(__file__).parent
@@ -71,5 +71,11 @@ page = (ROOT / "template.html").read_text(encoding="utf-8")
 for key, val in {"MENU": menu, "TABS": tabs, "LUNCH": lunch, "CATERING": catering, "START": start, "PICKS": picks}.items():
     page = page.replace("{{" + key + "}}", val)
 assert "{{" not in page, "unfilled template slot"
+# Version the stylesheet and script so a returning visitor never mixes a new page with a cached old file.
+for asset in ("styles.css", "script.js"):
+    stamp = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
+    assert f'"{asset}"' in page, "missing link to " + asset
+    page = page.replace(f'"{asset}"', f'"{asset}?v={stamp}"')
+
 (ROOT / "index.html").write_text(page, encoding="utf-8")
 print(f"index.html: {sum(len(c[3]) for c in MENU)} menu items")
