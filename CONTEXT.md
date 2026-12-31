@@ -39,7 +39,7 @@ Menu files used:
 1. Closing time. The lunch PDF says 11pm Wed-Sat; the website, Google and online ordering say 10pm. The preview uses 10pm.
 2. Lunch price ($13.99) and items. The lunch PDF carries no date.
 3. Spice ratings differ for some dishes between the lunch and all-day menus (for example General Tso's Chicken and Kung Pao Chicken). The preview copies each menu as printed.
-4. Catering prices and the $150 minimum.
+4. Catering prices and the $150 minimum, and whether the catering order builder's starting spread (one appetizer serving per guest, one main and one rice or noodle tray per 7 guests) matches how much the kitchen would advise. Also which address catering requests should go to.
 5. Permission to use the photos, logo and reviews. Better photos of the dining room and storefront would help.
 6. Which dishes appear in the dry pot and sizzling beef photos (described generically), and that the eggplant photo is Eggplants in Garlic Sauce and the duck photo is the Sweet-Skinned Duck (inferred from the food; the other captions match a printed or online-ordering label).
 7. Reservations. Google shows "Reserve a table"; the old site does not mention it, so the preview leaves it out.
@@ -52,6 +52,8 @@ Menu files used:
 - Type: Bricolage Grotesque (headings), Figtree (text), Noto Serif SC subset (Chinese). All SIL Open Font License.
 - Signature element: a "How spicy do you like it?" picker built from the menu's own chili ratings. Its four photos are square crops centred on each plate.
 - Page order: opening photo, six dish photos ("Start with these") that jump to the dish in the menu, spice picker, menu, lunch, catering, reviews, visit.
+- Catering order builder (the main thing to sell): headcount to starting order, +/- on every tray, running total and price per person, $150 minimum bar, then "Email this order" or "Copy". It only writes an email on the visitor's device; nothing is stored or sent by the site. A paid version could send orders through a form service and add dates and deposits.
+- Motion: opening photo settle, spice plate turn, dishes arriving after a tap, photo growing from its thumbnail, order total counting, and a today's-hours line with a moving marker. All off when the visitor has reduced motion set.
 - Menu: category list beside the dishes on desktop, sticky category bar on phones, "Next" button at the end of each category, photos on some dishes that open larger.
 - References: the old site, the Lonestar HotSpot Cajun demo (order, menu, reviews, hours, mobile action bar), and common advice from 2026 restaurant-site roundups to put ordering first.
 

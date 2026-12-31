@@ -186,4 +186,68 @@ footer .fine{margin:14px auto 0}
   .mbar a+a{border-left:1px solid rgba(255,255,255,.4)}
   footer{padding-bottom:96px}
 }
+/* catering order builder */
+.guests{margin:0 0 18px}
+.guests label{display:block;font-weight:700;margin-bottom:8px}
+.guests>span{display:flex;flex-wrap:wrap;gap:10px}
+.guests input{width:110px;font:700 1.2rem Figtree,system-ui,sans-serif;padding:10px 12px;border:2px solid var(--wok);border-radius:4px}
+.guests small{display:block;margin-top:10px;color:var(--ash);max-width:46ch}
+.trays dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
+.trays dl>div.picked{background:#fdecc8;box-shadow:0 0 0 8px #fdecc8}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:32px;height:32px;border:1px solid var(--wok);background:#fff;border-radius:4px;font:700 1.1rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.step button:hover{background:var(--wok);color:#fff}
+.step output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.order{position:sticky;bottom:12px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;background:var(--wok);color:#fff;border-radius:8px;padding:14px 20px}
+.order[hidden]{display:none}
+.order-sum{flex:1 1 260px}
+.order-sum strong{font:800 1.9rem var(--head);font-variant-numeric:tabular-nums}
+.meter{height:6px;background:rgba(255,255,255,.22);border-radius:3px;margin:4px 0 6px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:#5ecb62;transition:width .45s}
+#orderNote{font-size:.95rem}
+.order-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0}
+.order .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.textbtn{background:none;border:0;color:#fff;text-decoration:underline;font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer;padding:8px}
+
+@media (max-width:860px){
+  .order{bottom:calc(58px + env(safe-area-inset-bottom));padding:8px 12px;gap:6px}
+  .order-sum{flex-basis:100%}.order-sum strong{font-size:1.4rem}
+  .meter{margin:2px 0 4px}
+  .order-actions .btn{padding:8px 14px}
+}
+
+/* today's hours */
+.day{margin:0 0 18px}
+.day p{margin:0 0 10px;font-weight:700}.day p span{font-weight:400;color:var(--ash)}
+.bar{position:relative;height:12px;background:var(--mist);border-radius:6px}
+.slot{position:absolute;top:0;bottom:0;background:var(--red);border-radius:6px}
+.lunch-slot{left:0;width:36.36%}
+.dinner-slot{left:54.55%;width:calc(var(--end,100%) - 54.55%)}
+.nowmark{position:absolute;top:50%;left:var(--now,0);width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:5px solid var(--wok)}
+.ticks{position:relative;height:1.4em;margin-top:6px;font-size:.85rem;color:var(--ash)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:nth-child(1){left:0;transform:none}.ticks span:nth-child(2){left:36.36%}.ticks span:nth-child(3){left:54.55%}
+.ticks span:nth-child(4){left:var(--end,100%);transform:translateX(-100%)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* opening moment: the table settles into place and the words come up after it */
+  .hero picture{overflow:hidden}
+  .hero picture img{animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}
+  .hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.3s}
+  .open.is-open::before{animation:beat 2s ease-out infinite}
+  .levels button[aria-checked=true] span{display:inline-block;animation:sizzle .55s ease}
+  .cat li.found{animation:flash .9s ease 2}
+  .nowmark{left:0;transition:left 1.4s cubic-bezier(.3,.7,.2,1)}
+  .day.seen .nowmark{left:var(--now,0)}
+  dialog[open]::backdrop{animation:dim .3s both}
+}
+@keyframes settle{from{transform:scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes beat{from{box-shadow:0 0 0 0 rgba(94,203,98,.75)}70%,to{box-shadow:0 0 0 9px rgba(94,203,98,0)}}
+@keyframes sizzle{20%{transform:rotate(-14deg) scale(1.25)}45%{transform:rotate(12deg) scale(1.25)}70%{transform:rotate(-6deg)}}
+@keyframes flash{50%{background:#f9d88a;box-shadow:0 0 0 10px #f9d88a}}
+@keyframes dim{from{opacity:0}}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}}
