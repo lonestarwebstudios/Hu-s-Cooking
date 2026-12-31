@@ -78,6 +78,7 @@ A new Chinese character needs the `hu-zh.woff2` subset regenerated (Google Fonts
 
 ## Pipeline for the next client demo
 
+0. **Set up.** Number the local project folder in order (`1_Hu's Cooking`, `2_...`). Pushing needs a GitHub account with write access to the client repo.
 1. **Collect.** Current site (all pages, menu PDFs, photos), Google Maps listing (rating, hours, reviews) and the ordering system.
 2. **Fact sheet.** Record each fact with its source. List conflicts. Leave out what cannot be sourced; never invent prices, hours, reviews or awards.
 3. **Design plan.** Pick the one thing about this business to build the page around. Palette and type come from the business, not from the last demo.
